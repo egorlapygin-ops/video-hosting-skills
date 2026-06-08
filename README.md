@@ -26,7 +26,7 @@ clip for the editor.
 
 ## The two skills
 
-### `skills/video-hosting-draft`
+### `.claude/skills/video-hosting-draft`
 Stage 1. Never publishes.
 - `vh_draft.py inspect --src <Drive folder URL | id | local path>` — pulls videos +
   templates + rules into a work dir and prints a JSON manifest (videos with transcripts,
@@ -41,7 +41,7 @@ Stage 1. Never publishes.
   contract (length, emoji, ALL-CAPS, trailing punctuation, pill/brand duplication) so they
   get regenerated rather than truncated.
 
-### `skills/video-hosting-publish`
+### `.claude/skills/video-hosting-publish`
 Stage 2. Acts only on `approved` rows.
 - `vh_publish.py [--sheet-id ID] [--dry-run] [--real-video]` — for each approved, not yet
   published row: resolves the chosen title/description/cover, `POST`s to the hosting via
@@ -65,7 +65,7 @@ One row per video. Human columns first, machine/output columns hidden at the end
 Copy the two skill folders into your Claude Code skills dir:
 
 ```bash
-cp -R skills/video-hosting-draft skills/video-hosting-publish ~/.claude/skills/
+cp -R .claude/skills/video-hosting-draft .claude/skills/video-hosting-publish ~/.claude/skills/
 ```
 
 Requirements: Python 3.9+, Pillow, `curl`, and the [`gws`](https://github.com/) Google
@@ -108,7 +108,7 @@ translates each into a normalized cover spec; the compositor applies it. Per-cat
 `box_rel` is `[x, y, w, h]` in 0..1 of the canvas; `autofit` walks `max_size → min_size`
 (step 2) keeping the largest size that word-wraps within the zone and ≤ `max_lines`.
 Optional `scrim`, `shadow`, `eyebrow` blocks exist for templates that need them. See
-`skills/video-hosting-draft/vh_covers.py` for the full shape and `examples/` for a real,
+`.claude/skills/video-hosting-draft/vh_covers.py` for the full shape and `examples/` for a real,
 two-category `variants.json`.
 
 ## Notes
